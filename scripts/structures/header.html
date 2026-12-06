@@ -11,15 +11,41 @@
                 <a id="website-title" class="navbar-item">
                     <strong>Molly Maclachlan</strong>
                 </a>
+                <a id="navbar-burger" role="button" class="navbar-burger" href="javascript: void(0)" aria-label="menu" aria-expanded="false" data-menu="navbar-main">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
             </div>
-            <div id="navbar" class="navbar-menu">
+            <div id="navbar-main" class="navbar-menu">
                 <div class="navbar-start">
                     <div class="navbar-item">
-                        <a id="home-button" class="button is-shadowless" data-target="home.html">
+                        <a id="home-button" class="navbar-item navbar-button" data-target="home.html">
                             Home
                         </a>
                     </div>
-                    <div class="navbar-item dropdown is-hoverable">
+                    <div class="navbar-item">
+                        <a id="home-button" class="navbar-item navbar-button only-on-desktop" data-target="projects/writing.html">
+                            Writing
+                        </a>
+                    </div>
+                    <div class="navbar-item">
+                        <a id="home-button" class="navbar-item navbar-button only-on-desktop" data-target="projects/youtube.html">
+                            YouTube
+                        </a>
+                    </div>
+                    <div class="navbar-item">
+                        <a id="home-button" class="navbar-item navbar-button only-on-desktop" data-target="projects/programming.html">
+                            Programming
+                        </a>
+                    </div>
+                    <div class="navbar-item">
+                        <a id="home-button" class="navbar-item navbar-button only-on-desktop" data-target="projects/music.html">
+                            Music
+                        </a>
+                    </div>
+                    <div class="navbar-item dropdown is-hoverable only-on-mobile">
                         <div class="dropdown-trigger">
                             <button class="button navbar-link navbar-dropdown-link is-shadowless" aria-haspopup="true" aria-controls="dropdown-menu">
                                 <span>Projects</span>
@@ -50,6 +76,10 @@
                             </button>
                         </div>
                         <div class="navbar-dropdown">
+                            <a class="navbar-item only-on-desktop" data-target="projects/transcribing.html">
+                                Transcribing
+                            </a>
+                            <hr class="navbar-divider">
                             <a class="navbar-item" data-target="accounts.html">
                                 Accounts
                             </a>

@@ -30,8 +30,9 @@ try {
 async function build_page() {
     insert_structure("header");
     insert_structure("footer");
-    insert_script(`${prefix}../scripts/events.js`, "events");
-    insert_script(`${prefix}../scripts/theme.js`, "theme");
+    insert_script(`${prefix}../scripts/events.js`, "events-script");
+    insert_script(`${prefix}../scripts/theme.js`, "theme-script");
+    insert_script(`${prefix}../scripts/navbar.js`, "navbar-script");
 }
 
 /**
