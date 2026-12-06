@@ -1,12 +1,36 @@
 body, html {
     height: 100%;
+    font-family: 'Lucida Sans Unicode', 'Trebuchet MS', Tahoma, Calibri, sans-serif;
 }
 body {
     display: flex;
     flex-flow: column;
 }
 
+
+
+/*---------*/
+/* BORDERS */
+/*---------*/
+
+.home-page-link-container {
+    border-bottom: var(--border-basic);
+    border-top: var(--border-basic);
+    border-radius: 3em;
+
+    &:first-child {
+        border-top: none;
+    }
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+
+/*---------*/
 /* BUTTONS */
+/*---------*/
+
 button.is-danger {
     background-color: var(--button-colour-danger) !important;
 
@@ -14,24 +38,39 @@ button.is-danger {
         background-color: var(--button-colour-danger-hover) !important;
     }
 }
+.home-page-link {
+    border-radius: var(--bulma-control-radius);
+}
 
+
+/*---------------*/
 /* COOKIE BANNER */
+/*---------------*/
+
 #cookie-banner {
     background-color: var(--bulma-scheme-main);
     border: var(--border-dull);
     border-radius: 5px;
 }
 
-/* NAVIGATION BAR */
+
+/*--------*/
+/* NAVBAR */
+/*--------*/
+
 #logo-container, #website-title {
     pointer-events: none;
 }
-#home-button, .navbar-dropdown-link {
+#home-button, .navbar-dropdown-link, .home-page-link {
     border: none;
     color: var(--navbar-clickable-colour);
 
     &:focus {
         box-shadow: 0 0 0 2px var(--link-colour) !important;
+    }
+
+    &:hover {
+        color: var(--navbar-clickable-colour);
     }
 }
 .navbar-brand a {
@@ -45,8 +84,17 @@ button.is-danger {
     font-size: 20px;
     padding: 4px 14px 4px 14px;
 }
+.navbar-button {
+    border-radius: var(--bulma-control-radius);
+    font-size: var(--bulma-control-size);
+}
 
+
+
+/*------*/
 /* TEXT */
+/*------*/
+
 a {
     color: var(--link-colour);
 
@@ -54,20 +102,40 @@ a {
         color: var(--link-colour-hover);
     }
 }
+.is-monospace {
+    font-family: monospace;
+}
 .poem > p::first-line {
     font-variant: small-caps;
 }
 .references {
     font-size: 80%;
 }
+#pronouns {
+    font-size: 1em;
+}
+#title {
+    font-family: Tahoma, Verdana, 'Lucida Sans Unicode', 'Trebuchet MS', sans-serif
+}
+#title, :not(#content-head) > .subtitle {
+    font-weight: bold;
+}
 
+
+/*-------*/
 /* LISTS */
+/*-------*/
+
 #account-list li {
     margin-left: 1em;
     list-style-type: disc;
 }
 
+
+/*-----------------*/
 /* PAGE BOUNDARIES */
+/*-----------------*/
+
 #footer {
     background-color: var(--footer-colour);
     border-top: var(--border-basic);
@@ -85,7 +153,11 @@ a {
     }
 }
 
+
+/*--------*/
 /* TABLES */
+/*--------*/
+
 tr:has(+ tr th):not(:has(+ tr td)) {
     & > th, & > td {
         border-style: none !important;

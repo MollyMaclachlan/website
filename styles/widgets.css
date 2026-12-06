@@ -1,4 +1,11 @@
-/* All pages */
+#tabset ul {
+    margin: 0.2em;
+}
+
+
+/*--------*/
+/* NAVBAR */
+/*--------*/
 
 /* This pop-up hint styling is adapted from the following Stack Overflow answer:
 https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-using-css */
@@ -47,8 +54,17 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
         margin-left: 0.5em;
     }
 }
+@media screen and (max-width: 1024px) {
+    .navbar-item.dropdown {
+        margin-left: 0.75em;
+    }
+}
 
-/* Multiple pages */
+
+/*-------*/
+/* CARDS */
+/*-------*/
+
 .card-link {
     height: 100%;
 }
@@ -63,7 +79,4 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
 }
 .card-above-footer {
     height: calc(100% - 48px);
-}
-#tabset ul {
-    margin: 0.2em;
 }

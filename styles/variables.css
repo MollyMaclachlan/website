@@ -1,23 +1,71 @@
 :root {
-    --border-basic: 1px solid lightgrey;
-    --border-dull: 1px solid grey;
+    --border-basic: 2px solid var(--bulma-border);
+    --border-dull: 1px solid var(--border-colour-dull);
     --bulma-hr-background-color: lightgrey;
     --button-colour-danger: #ff2222;
     --button-colour-danger-hover: #ff4343;
     --description-background: transparent;
+
+    --bulma-body-font-size: 1.125em;
+    --bulma-small-font-size: 0.9em;
+    --bulma-pre-font-size: 0.9em;
+    --bulma-pre-code-font-size: 1.125em;
+
+    --bulma-size-normal: 1rem;
+
+    .navbar-dropdown {
+        font-size: 0.9em;
+    }
 }
 
 html[data-theme="dark"] {
+    --default-text-color: #eee;
     --description-colour: #fff;
-    --link-colour: #5c7aff;
-    --link-colour-hover: var(--bulma-info);
     --navbar-clickable-colour: #fff;
+
+    --bulma-scheme-h: 32deg;
+    --bulma-scheme-s: 24%;
+    --bulma-scheme-main-l: 10%;
+    --bulma-text-l: 90%;
+
+    --bulma-link-h: 17deg;
+    --bulma-link-s: 100%;
+    --bulma-link-on-scheme-l: 50%;
+    --link-hover-l: 65%;
+
+    --bulma-info-h: 17deg;
+    --bulma-info-s: 100%;
+    --bulma-info-l: 65%;
+
+    --link-colour: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--bulma-link-on-scheme-l));
+    --link-colour-hover: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--link-hover-l));
+
+    --bulma-border: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 35%);
+    --border-colour-dull: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 28%);
+
+    --home-page-link-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 20%);
+
+    .navbar {
+        --bulma-navbar-dropdown-arrow: hsl(17, 100%, 60%) !important;
+    }
 }
 
 html[data-theme="light"] {
     --description-colour: #000;
     --footer-colour: #fff;
-    --link-colour: #485fc7;
-    --link-colour-hover: #363636;
     --navbar-clickable-colour: #404654;
+
+    --bulma-link-h: 17deg;
+    --bulma-link-s: 100%;
+    --bulma-link-on-scheme-l: 50%;
+    --link-hover-l: 65%;
+
+    --link-colour: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--bulma-link-on-scheme-l));
+    --link-colour-hover: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--link-hover-l));
+
+    .navbar {
+        --bulma-navbar-dropdown-arrow: hsl(17, 100%, 40%) !important;
+    }
+
+    --border-colour-dull: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 75%);
 }

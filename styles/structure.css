@@ -3,8 +3,13 @@
     margin-top: 3.5em;
 }
 
-/* CENTRING
-(the default 'is-centered' offered by Bulma doesn't seem to work in all contexts)*/
+
+/*-----------*/
+/* ALIGNMENT */
+/*-----------*/
+
+/*(the default 'is-centered' offered by Bulma doesn't seem to work in all contexts)*/
+
 .contents-centred, .subpage-subtitle {
     display: flex;
     justify-content: center;
@@ -14,11 +19,22 @@
     margin-left: auto;
     margin-right: auto;
 }
+.vertically-centred {
+    margin-top: auto;
+    margin-bottom: auto;
+}
 .text-centred {
     text-align: center;
 }
+.right-aligned {
+    text-align: right;
+}
 
+
+/*---------------*/
 /* COOKIE BANNER */
+/*---------------*/
+
 #cookie-banner {
     max-width: 25em;
     width: 25em;
@@ -36,7 +52,11 @@
     }
 }
 
+
+/*--------*/
 /* FOOTER */
+/*--------*/
+
 .footer-left {
     border-right: var(--border-basic);
     text-align: right;
@@ -54,13 +74,40 @@
     }
 }
 
+
+/*--------*/
 /* HEADER */
+/*--------*/
+
 #header {
     position: fixed;
     width: 100%;
+    z-index: 1000;
 }
 
+.only-on-mobile {
+    display: none;
+}
+@media screen and (max-width: 768px) {
+    .only-on-mobile {
+        display: inherit;
+    }
+}
+
+.only-on-desktop {
+    display: none;
+}
+@media screen and (min-width: 768px) {
+    .only-on-desktop {
+        display: inherit;
+    }
+}
+
+
+/*---------------*/
 /* MISCELLANEOUS */
+/*---------------*/
+
 .has-top-gap {
     margin-top: 1em;
 }
@@ -74,6 +121,12 @@
     margin-top: 1.8em;
     margin-bottom: 0.8em !important;
 }
+#title + .subtitle {
+    margin-top: 1em;
+}
+.subtitle:has(+ .subtitle) {
+    margin-bottom: 0;
+}
 .nested-list {
     margin-left: 1em;
 }
@@ -85,7 +138,25 @@
         margin-top: 0 !important;
     }
 }
-/* credit for subpage-list rules: https://stackoverflow.com/questions/15306108/how-to-style-a-horizontal-list-with-bullets-between-items-using-css/24706410#24706410 */
+.home-page-link {
+    width: 50%;
+    /*& div {
+        position: relative;
+        top: 50%;
+    }*/
+}
+@media screen and (max-width: 768px) {
+    .home-page-link {
+        width: 100%;
+    }
+}
+
+/*---------*/
+/* SUBPAGE */
+/*---------*/
+
+/* credit for subpage-list rules:
+https://stackoverflow.com/questions/15306108/how-to-style-a-horizontal-list-with-bullets-between-items-using-css/24706410#24706410 */
 #subpage-list, .inline-list {
     text-align: center;
 
@@ -104,6 +175,8 @@
     &.inline-list-left {
         text-align: left !important;
     }
+
+    margin-bottom: 2em;
 }
 #subpage-parent {
     margin-top: 1.8em;
@@ -113,16 +186,23 @@
     }
 }
 
+
+/*--------*/
 /* WIDTHS */
+/*--------*/
+
 .column-list-width {
-    max-width: 400px;
+    max-width: 400px; /*25em*/
 }
 .low-width {
-    max-width: 615px;
+    max-width: 615px; /*38.4375em*/
 }
 .kilo-width {
-    max-width: 1000px;
+    max-width: 1000px; /*62.5em*/
 }
 .medium-width {
-    max-width: 1230px;
+    max-width: 1230px; /*76.875em*/
+}
+.hr-width {
+    max-width: 16em;
 }
