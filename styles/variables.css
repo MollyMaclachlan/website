@@ -1,6 +1,7 @@
 :root {
     --border-basic: 2px solid var(--bulma-border);
     --border-dull: 1px solid var(--border-colour-dull);
+    --border-card: 2px solid var(--border-colour-dull);
     --bulma-hr-background-color: lightgrey;
     --button-colour-danger: #ff2222;
     --button-colour-danger-hover: #ff4343;
@@ -12,6 +13,9 @@
     --bulma-pre-code-font-size: 1.125em;
 
     --bulma-size-normal: 1rem;
+
+    --faded-text-colour: hsl(var(--bulma-text-h), var(--bulma-text-s), var(--faded-text-l));
+    --youtube-video-shadow: 0 3px 10px var(--youtube-video-shadow-colour);
 
     .navbar-dropdown {
         font-size: 0.9em;
@@ -27,6 +31,7 @@ html[data-theme="dark"] {
     --bulma-scheme-s: 24%;
     --bulma-scheme-main-l: 10%;
     --bulma-text-l: 90%;
+    --faded-text-l: 65%;
 
     --bulma-link-h: 17deg;
     --bulma-link-s: 100%;
@@ -37,6 +42,8 @@ html[data-theme="dark"] {
     --bulma-info-s: 100%;
     --bulma-info-l: 65%;
 
+    --bulma-shadow-l: 0%;
+
     --link-colour: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--bulma-link-on-scheme-l));
     --link-colour-hover: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--link-hover-l));
 
@@ -44,6 +51,9 @@ html[data-theme="dark"] {
     --border-colour-dull: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 28%);
 
     --home-page-link-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 20%);
+
+    --youtube-video-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 11%);
+    --youtube-video-shadow-colour: black;
 
     .navbar {
         --bulma-navbar-dropdown-arrow: hsl(17, 100%, 60%) !important;
@@ -59,9 +69,13 @@ html[data-theme="light"] {
     --bulma-link-s: 100%;
     --bulma-link-on-scheme-l: 50%;
     --link-hover-l: 65%;
+    --faded-text-l: 45%;
 
     --link-colour: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--bulma-link-on-scheme-l));
     --link-colour-hover: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--link-hover-l));
+
+    --youtube-video-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 100%);
+    --youtube-video-shadow-colour: #bbb;
 
     .navbar {
         --bulma-navbar-dropdown-arrow: hsl(17, 100%, 40%) !important;

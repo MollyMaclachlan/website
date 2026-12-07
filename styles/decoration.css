@@ -120,6 +120,9 @@ a {
 #title, :not(#content-head) > .subtitle {
     font-weight: bold;
 }
+.youtube-title {
+    &:hover, &:focus { text-decoration: underline; }
+}
 
 
 /*-------*/
@@ -129,6 +132,10 @@ a {
 #account-list li {
     margin-left: 1em;
     list-style-type: disc;
+}
+.youtube-statistics-list {
+    color: var(--faded-text-colour);
+    font-size: 0.8em;
 }
 
 

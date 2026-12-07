@@ -159,6 +159,10 @@ https://stackoverflow.com/questions/15306108/how-to-style-a-horizontal-list-with
     }
 
     margin-bottom: 2em;
+
+    &.no-bottom-margin {
+        margin-bottom: 0;
+    }
 }
 #subpage-parent {
     margin-top: 1.8em;

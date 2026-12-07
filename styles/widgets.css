@@ -65,12 +65,14 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
 /* CARDS */
 /*-------*/
 
+ .card-header, .card-link-header {
+    border-bottom: var(--border-basic);
+ }
 .card-link {
     height: 100%;
 }
 .card-link-header {
     height: 4.5em;
-    border-bottom: var(--border-basic);
 }
 .card-link-multi { /* not used ATM, but keeping it for now, may use more cards again in future, unsure */
     padding-right: 0.5em;
@@ -79,4 +81,38 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
 }
 .card-above-footer {
     height: calc(100% - 48px);
+}
+.card {
+    border: var(--border-card);
+}
+
+
+/************/
+/* PLAYLIST */
+/************/
+
+.youtube-playlist {
+    width: 40%;
+    @media screen and (max-width: 768px) {
+        width: 100%;
+    }
+}
+
+.youtube-video {
+    border: none;
+    background-color: var(--youtube-video-colour);
+    box-shadow: var(--youtube-video-shadow);
+
+    & .card-content {
+        padding: 18px;
+    }
+}
+.youtube-thumbnail {
+    margin: 0.5em 0 0.5em 0;
+    /*border-radius: 5%;*/
+    overflow: hidden;
+
+    & img {
+        margin: -9.5% 0 -9.5% 0;
+    }
 }

@@ -57,8 +57,8 @@ function insert_structure(structure) {
     console.log(`${prefix}../scripts/structures/${structure}.html`);
     let parser = new DOMParser();
     fetch(`${prefix}../scripts/structures/${structure}.html`)
-    .then(response=> response.text())
-    .then(text=> document.getElementById(`container-${structure}`).insertAdjacentHTML(
+    .then(response => response.text())
+    .then(text => document.getElementById(`container-${structure}`).insertAdjacentHTML(
         "beforeend",
         modify_structure(parser.parseFromString(text, "text/html"), structure)
     ));
