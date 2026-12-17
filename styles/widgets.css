@@ -97,7 +97,10 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
         width: 100%;
     }
 }
-
+.column.youtube-playlist {
+    flex-grow: 0;
+    flex-basis: 40%;
+}
 .youtube-video {
     border: none;
     background-color: var(--youtube-video-colour);

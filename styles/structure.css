@@ -96,6 +96,9 @@
 .has-top-gap-large {
     margin-top: 2.5em;
 }
+.has-top-gap-3 {
+    margin-top: 3em;
+}
 .is-size-4 {
     margin-bottom: 0.3em !important;
 }

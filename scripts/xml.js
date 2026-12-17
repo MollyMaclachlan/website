@@ -124,11 +124,17 @@ function parse_video_data(data) {
  * ensure video order is preserved.
  * 
  * @param {*} feed_url The URL of the XML feed 
+ * @param {*} playlist_name The name of the playlist container in the HTML document
  */
-function build_playlist(feed_url) {
+function build_playlist(feed_url, playlist_name) {
+    let playlistElement = document.getElementsByName(playlist_name)[0];
     try {
         get_cors_resource(feed_url).then(async function(data) {
             let xmlData = parser.parseFromString(data.body, 'application/xml');
+            if (xmlData.firstChild.tagName == "parsererror") {
+                playlistElement.getElementsByClassName("loading-playlist")[0].innerHTML = "Failed to load playlist.";
+                return;
+            }
             let videoData = parse_video_data(xmlData);
 
             // Even using await, inserting HTML elements one-by-one causes them to load in a random
@@ -136,7 +142,6 @@ function build_playlist(feed_url) {
             // 
             // Get around this and preserve playlist order by building all videos in the same string,
             // then convert them all to HTML and insert the entire playlist at once.
-            let playlistElement = document.getElementsByName("youtube-playlist")[0];
             let playlistString = "";
             for (let i = 0; i < Object.keys(videoData).length; i++) {
                 playlistString += await build_video(videoData[i]);
@@ -146,11 +151,13 @@ function build_playlist(feed_url) {
                 "beforeend",
                 playlistString.replace(/^\s*\n/gm, "")
             );
-            document.getElementsByName("loading-playlist")[0].remove()
+            if (playlistElement.children.length > 0) {
+                playlistElement.getElementsByClassName("loading-playlist")[0].innerHTML = "Featured Videos";
+            }
         });
     } catch (error) {
-        document.getElementsByName("loading-playlist")[0].innerHTML = "Failed to load playlist.";
+        playlistElement.getElementsByClassName("loading-playlist")[0].innerHTML = "Failed to load playlist.";
     }
 }
 
-build_playlist(featured_feed);
+build_playlist(featured_feed, "featured-playlist");
