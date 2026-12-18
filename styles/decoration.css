@@ -137,6 +137,11 @@ a {
     color: var(--faded-text-colour);
     font-size: 0.8em;
 }
+.footer ul {
+    list-style: none;
+    margin-left: 0;
+    color: var(--faded-text-colour);
+}
 
 
 /*-----------------*/

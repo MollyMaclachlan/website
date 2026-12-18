@@ -73,6 +73,8 @@ function insert_structure(structure) {
  * @return The modified structure
  */
 function modify_footer(structure) {
+    let logo = structure.getElementById("footer-logo");
+    logo.src = `${prefix}${logo.dataset["src"]}`;
     return modify_links(structure);
 }
 

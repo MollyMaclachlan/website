@@ -57,20 +57,34 @@
 /* FOOTER */
 /*--------*/
 
-.footer-left {
-    border-right: var(--border-basic);
-    text-align: right;
-}
-@media screen and (max-width: 768px) {
-    .footer-left, .footer-right {
-        text-align: center;
+.footer {
+    .content {
+        max-width: 50em;
+        @media screen and (max-width: 768px) {
+            max-width: 10em;
+        }
     }
-    .footer-left {
-        border-right: none;
-        border-bottom: var(--border-basic);
-        max-width: 170px;
-        margin-left: auto;
-        margin-right: auto;
+    .column {
+        &:not(:last-child) {
+            border-right: var(--border-basic);
+        }
+        @media screen and (max-width: 768px) {
+            text-align: center;
+            border-right: none !important;
+            &:not(:last-child) {
+                border-bottom: var(--border-basic);
+            }
+        }
+    }
+    #footer-logo {
+        max-width: 4em;
+        margin-bottom: -0.5em;
+    }
+    h4 {
+        font-size: 1em;
+    }
+    li {
+        font-size: 0.825em;
     }
 }
 
