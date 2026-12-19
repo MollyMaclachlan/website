@@ -30,7 +30,7 @@ html[data-theme="dark"] {
     --default-text-color: #eee;
     --description-colour: #fff;
     --navbar-clickable-colour: #fff;
-    --bulma-hr-background-color: lightgrey;
+    --bulma-hr-background-color: var(--border-colour-dull);
 
     --bulma-scheme-h: 32deg;
     --bulma-scheme-s: 24%;
