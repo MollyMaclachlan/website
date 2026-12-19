@@ -87,6 +87,41 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
 }
 
 
+/*************/
+/* HOVER BOX */
+/*************/
+
+.hover-box {
+    border-radius: 12px;
+    transition: 0.25s;
+    /*border: var(--border-thin);*/
+    font-size: 0.9em;
+
+    .hover-box-contents {
+        padding: 1em;
+    }
+
+    h3 {
+        margin-bottom: 0.5em !important;
+    }
+
+    &:hover {
+        background-color: var(--background-hover-colour);
+        transition: 0.25s;
+    }
+
+    a, &:hover a {
+        color: var(--bulma-body-color);
+    }
+
+    &:hover {
+        .go-to-link {
+            text-decoration: underline;
+        }
+    }
+}
+
+
 /************/
 /* PLAYLIST */
 /************/

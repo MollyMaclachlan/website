@@ -197,15 +197,19 @@ https://stackoverflow.com/questions/15306108/how-to-style-a-horizontal-list-with
 .column-list-width {
     max-width: 400px; /*25em*/
 }
-.low-width {
-    max-width: 615px; /*38.4375em*/
-}
-.kilo-width {
-    max-width: 1000px; /*62.5em*/
-}
-.medium-width {
-    max-width: 1230px; /*76.875em*/
-}
 .hr-width {
     max-width: 16em;
+}
+
+.width-1, .low-width {
+    max-width: 615px; /*38.4375em*/
+}
+.width-2 {
+    max-width: 50em;
+}
+.width-3, .kilo-width {
+    max-width: 1000px; /*62.5em*/
+}
+.width-4, .medium-width {
+    max-width: 1230px; /*76.875em*/
 }

@@ -1,11 +1,14 @@
 :root {
     --border-basic: 2px solid var(--bulma-border);
+    --border-thin: 1px solid var(--bulma-border);
     --border-dull: 1px solid var(--border-colour-dull);
     --border-card: 2px solid var(--border-colour-dull);
     --bulma-hr-background-color: lightgrey;
     --button-colour-danger: #ff2222;
     --button-colour-danger-hover: #ff4343;
     --description-background: transparent;
+
+    --hover-delta: 10%;
 
     --bulma-body-font-size: 1.125em;
     --bulma-small-font-size: 0.9em;
@@ -55,6 +58,8 @@ html[data-theme="dark"] {
     --youtube-video-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 11%);
     --youtube-video-shadow-colour: black;
 
+    --background-hover-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), calc(var(--bulma-scheme-main-l) + var(--hover-delta)));
+
     .navbar {
         --bulma-navbar-dropdown-arrow: hsl(17, 100%, 60%) !important;
     }
@@ -76,6 +81,8 @@ html[data-theme="light"] {
 
     --youtube-video-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 100%);
     --youtube-video-shadow-colour: #bbb;
+
+    --background-hover-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), calc(var(--bulma-scheme-main-l) - var(--hover-delta)));
 
     .navbar {
         --bulma-navbar-dropdown-arrow: hsl(17, 100%, 40%) !important;

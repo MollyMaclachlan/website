@@ -102,6 +102,21 @@ a {
         color: var(--link-colour-hover);
     }
 }
+.go-to-link {
+    color: var(--bulma-body-color);
+
+    &:not(:has(*)):after, & > :first-child:after {
+        content: ' ↗';
+        font-family: sans-serif;
+        font-weight: normal;
+    }
+}
+.go-to-link, .youtube-title {
+    &:hover, &:focus {
+        text-decoration: underline;
+    }
+}
+
 .is-monospace {
     font-family: monospace;
 }
@@ -111,6 +126,7 @@ a {
 .references {
     font-size: 80%;
 }
+
 #pronouns {
     font-size: 1em;
 }
@@ -119,9 +135,6 @@ a {
 }
 #title, :not(#content-head) > .subtitle {
     font-weight: bold;
-}
-.youtube-title {
-    &:hover, &:focus { text-decoration: underline; }
 }
 
 
