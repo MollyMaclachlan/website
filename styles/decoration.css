@@ -83,6 +83,7 @@ button.is-danger {
 #theme-button {
     font-size: 20px;
     padding: 4px 14px 4px 14px;
+    border: var(--border-theme-button);
 }
 .navbar-button {
     border-radius: var(--bulma-control-radius);
