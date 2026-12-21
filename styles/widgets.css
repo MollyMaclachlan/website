@@ -77,7 +77,8 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
 .card-link-header {
     height: 4.5em;
 }
-.card-link-multi { /* not used ATM, but keeping it for now, may use more cards again in future, unsure */
+/* not used ATM, but keeping it for now, may use more cards again in future, unsure */
+.card-link-multi {
     padding-right: 0.5em;
     margin-right: 0.5em;
     border-right: var(--border-basic);

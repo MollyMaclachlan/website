@@ -19,9 +19,9 @@
     --bulma-size-normal: 1rem;
 
     /* I didn't want to hardcode this, I wanted to base it on bulma's numbers, like so:
-    /*    --card-edge-image-radius: calc(var(--bulma-card-radius) * 0.9);
-    /* For unknown reasons, this doesn't work. It SHOULD work. CSS.supports() SAYS it's fine.
-    /* And yet, the computed value comes up as empty. Could it be a units error? No idea. */
+          --card-edge-image-radius: calc(var(--bulma-card-radius) * 0.9);
+       For unknown reasons, this doesn't work. It SHOULD work. CSS.supports() SAYS it's fine.
+       And yet, the computed value comes up as empty. Could it be a units error? No idea. */
     --card-edge-image-radius: 0.7rem 0.7rem 0 0;
 
     --faded-text-colour: hsl(var(--bulma-text-h), var(--bulma-text-s), var(--faded-text-l));
