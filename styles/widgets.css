@@ -90,12 +90,17 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
     border: var(--border-card);
 }
 
+.grid > .cell.card, .columns > .column.card {
+    margin-bottom: 0;
+}
+
 
 /*************/
 /* HOVER BOX */
 /*************/
 
 .hover-box {
+    box-shadow: none;
     border-radius: 12px;
     transition: 0.25s;
     /*border: var(--border-thin);*/
@@ -109,13 +114,12 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
         margin-bottom: 0.5em !important;
     }
 
-    &:hover {
-        background-color: var(--background-hover-colour);
-        transition: 0.25s;
-    }
-
     a, &:hover a {
         color: var(--bulma-body-color);
+    }
+
+    &:hover {
+        background-color: var(--background-hover-colour);
     }
 
     &:hover {
@@ -142,8 +146,11 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
 }
 .youtube-video {
     border: none;
-    background-color: var(--youtube-video-colour);
-    box-shadow: var(--youtube-video-shadow);
+
+    &:not(.hover-box) {
+        background-color: var(--youtube-video-colour);
+        box-shadow: var(--youtube-video-shadow);
+    }
 
     & .card-content {
         padding: 18px;

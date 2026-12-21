@@ -6,10 +6,6 @@ body {
     display: flex;
     flex-flow: column;
 }
-hr {
-    height: 2px !important;
-    border: none !important;
-}
 
 
 /*---------*/

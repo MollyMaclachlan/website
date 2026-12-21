@@ -96,7 +96,7 @@ html[data-theme="light"] {
     --border-colour-dull: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 72%);
     --border-theme-colour: var(--bulma-border);
 
-    --youtube-video-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 100%);
+    --youtube-video-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 87%);
     --youtube-video-shadow-colour: #bbb;
 
     --background-hover-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), calc(var(--bulma-scheme-main-l) - var(--hover-delta)));

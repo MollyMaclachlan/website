@@ -125,6 +125,10 @@
 .has-top-gap-3 {
     margin-top: 3em;
 }
+.hr-between-sections {
+    margin-top: -1em;
+    margin-bottom: -0.5em;
+}
 .is-size-4 {
     margin-bottom: 0.3em !important;
 }
