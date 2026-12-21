@@ -6,7 +6,10 @@ body {
     display: flex;
     flex-flow: column;
 }
-
+hr {
+    height: 2px !important;
+    border: none !important;
+}
 
 
 /*---------*/
@@ -75,6 +78,15 @@ button.is-danger {
 }
 .navbar-brand a {
     cursor: default !important;
+}
+.navbar-divider {
+    background-color: var(--bulma-hr-background-color);
+
+    /* These are exactly the same as the default bulma values. BUT WAIT! If I don't reset them here,
+    /* then one of the dividers will randomly be twice the thickness of the other!
+    /* YEEEEAAAAHHHHHHH CSS */
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
 }
 #skip-link {
     background-color: var(--bulma-scheme-main);
