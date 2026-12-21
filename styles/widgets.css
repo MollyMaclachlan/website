@@ -65,9 +65,12 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
 /* CARDS */
 /*-------*/
 
- .card-header, .card-link-header {
+.card-header, .card-link-header {
     border-bottom: var(--border-basic);
- }
+}
+.card-image.card-link-header {
+    border-radius: var(--card-edge-image-radius);
+}
 .card-link {
     height: 100%;
 }
