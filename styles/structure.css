@@ -112,9 +112,9 @@
 }
 
 
-/*---------------*/
-/* MISCELLANEOUS */
-/*---------------*/
+/*---------*/
+/* SPACING */
+/*---------*/
 
 .has-top-gap {
     margin-top: 1em;
@@ -125,9 +125,13 @@
 .has-top-gap-3 {
     margin-top: 3em;
 }
-.hr-between-sections {
-    margin-top: -1em;
-    margin-bottom: -0.5em;
+hr {
+    &.above-section {
+        margin-bottom: -0.5em;
+    }
+    &.below-section {
+        margin-top: -1em;
+    }
 }
 .is-size-4 {
     margin-bottom: 0.3em !important;
@@ -146,25 +150,16 @@
     margin-left: 1em;
 }
 .poem {
-    &, & > p:not(:last-child) {
+    margin-bottom: 0;
+
+    & > p:not(:last-child) {
         margin-bottom: var(--bulma-block-spacing);
     }
     & > h1.subtitle {
         margin-top: 0 !important;
     }
 }
-.home-page-link {
-    width: 50%;
-    /*& div {
-        position: relative;
-        top: 50%;
-    }*/
-}
-@media screen and (max-width: 768px) {
-    .home-page-link {
-        width: 100%;
-    }
-}
+
 
 /*---------*/
 /* SUBPAGE */
@@ -210,22 +205,41 @@ https://stackoverflow.com/questions/15306108/how-to-style-a-horizontal-list-with
 /* WIDTHS */
 /*--------*/
 
+a:has(button .poem) {
+    display: inline-block;
+    width: 100%;
+
+    & > button {
+        width: 100%;
+    }
+}
 .column-list-width {
     max-width: 400px; /*25em*/
 }
 .hr-width {
     max-width: 16em;
 }
+.home-page-link {
+    width: 50%;
+}
+@media screen and (max-width: 768px) {
+    .home-page-link {
+        width: 100%;
+    }
+}
 
 .width-1, .low-width {
-    max-width: 615px; /*38.4375em*/
+    max-width: 615px; /*38.4375rem*/
 }
 .width-2 {
     max-width: 50em;
 }
 .width-3, .kilo-width {
-    max-width: 1000px; /*62.5em*/
+    max-width: 1000px; /*62.5rem*/
 }
-.width-4, .medium-width {
-    max-width: 1230px; /*76.875em*/
+.width-4 {
+    max-width: 58em;
+}
+.width-5, .medium-width {
+    max-width: 1230px; /*76.875rem*/
 }

@@ -128,9 +128,15 @@ a {
 .is-monospace {
     font-family: monospace;
 }
-.poem > p::first-line {
-    font-variant: small-caps;
+
+.poem {
+    text-align: left;
+
+    & > p::first-line {
+        font-variant: small-caps;
+    }
 }
+
 .references {
     font-size: 80%;
 }
