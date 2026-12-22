@@ -99,6 +99,16 @@ button.is-danger {
 }
 
 
+/**********/
+/* IMAGES */
+/**********/
+
+html[data-theme="dark"] img.invert-on-dark,
+html[data-theme="light"] img.invert-on-light {
+    filter: invert(100%);
+}
+
+
 /*------*/
 /* TEXT */
 /*------*/
