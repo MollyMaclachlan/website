@@ -120,7 +120,7 @@ a {
         color: var(--link-colour-hover);
     }
 }
-.go-to-link, .external-link {
+.external-link {
     color: var(--bulma-body-color);
 
     &:not(:has(*)):after, & > :first-child:after {
@@ -129,7 +129,7 @@ a {
         font-weight: normal;
     }
 }
-.go-to-link, .youtube-title, .underline-link {
+.underline-link {
     &:hover, &:focus {
         text-decoration: underline;
     }
