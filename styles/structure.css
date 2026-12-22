@@ -59,21 +59,30 @@
 
 #footer {
     .content {
-        max-width: 50em;
+        display: inline-flex;
+        width: 100%;
+
+        & #footer-copyright {
+            margin-left: 25%;
+            margin-right: 25%;
+        }
+        & .grid-container {
+            flex-grow: 1;
+            max-width: 30em;
+        }
+        & .cell:not(:first-child) {
+            max-width: 10em;
+        }
         @media screen and (max-width: 768px) {
             max-width: 10em;
         }
     }
     .column {
-        &:not(:last-child) {
-            border-right: var(--border-basic);
-        }
-        @media screen and (max-width: 768px) {
-            text-align: center;
-            border-right: none !important;
-            &:not(:last-child) {
-                border-bottom: var(--border-basic);
-            }
+        flex-basis: max-content;
+        margin-right: 2em;
+
+        h4 {
+            margin-top: 1em;
         }
     }
     #footer-logo {
