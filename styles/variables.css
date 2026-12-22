@@ -25,6 +25,8 @@
     --card-edge-image-radius: 0.7rem 0.7rem 0 0;
 
     --faded-text-colour: hsl(var(--bulma-text-h), var(--bulma-text-s), var(--faded-text-l));
+    --bolder-text-colour: hsl(var(--bulma-text-h), var(--bulma-text-s), var(--bolder-text-l));
+    --article-head-colour: hsl(var(--bulma-text-h), var(--bulma-text-s), var(--article-head-colour-l));
     --youtube-video-shadow: 0 3px 10px var(--youtube-video-shadow-colour);
 
     .navbar-dropdown {
@@ -43,6 +45,8 @@ html[data-theme="dark"] {
     --bulma-scheme-main-l: 10%;
     --bulma-text-l: 90%;
     --faded-text-l: 65%;
+    --article-head-colour-l: 80%;
+    --bolder-text-l: 96%;
 
     --bulma-link-h: 17deg;
     --bulma-link-s: 100%;
@@ -88,6 +92,8 @@ html[data-theme="light"] {
     --bulma-link-on-scheme-l: 50%;
     --link-hover-l: 65%;
     --faded-text-l: 45%;
+    --bolder-text-l: 20%;
+    --article-head-colour-l: 35%;
 
     --link-colour: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--bulma-link-on-scheme-l));
     --link-colour-hover: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--link-hover-l));

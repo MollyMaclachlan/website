@@ -143,16 +143,16 @@ a {
     font-family: monospace;
 }
 
+.last-updated {
+    color: var(--article-head-colour);
+    font-size: 0.875em;
+}
 .poem {
     text-align: left;
 
     & > p::first-line {
         font-variant: small-caps;
     }
-}
-
-.references {
-    font-size: 80%;
 }
 
 #pronouns {
@@ -174,14 +174,46 @@ a {
     margin-left: 1em;
     list-style-type: disc;
 }
-.youtube-statistics-list {
-    color: var(--faded-text-colour);
-    font-size: 0.8em;
-}
 .footer ul {
     list-style: none;
     margin-left: 0;
     color: var(--faded-text-colour);
+}
+/* credit for inline-list rules:
+https://stackoverflow.com/questions/15306108/how-to-style-a-horizontal-list-with-bullets-between-items-using-css/24706410#24706410 */
+.inline-list {
+    & li {
+        list-style: none;
+        display: inline !important;
+
+        &:after {
+            content: "\00A0\00A0\2022\00A0";
+        }
+        &:last-child:after {
+            content: none;
+        }
+    }
+}
+.navigation-list {
+    font-size: 0.875em;
+
+    a {
+        color: var(--article-head-colour);
+    }
+
+    a:hover, a:focus, .we-are-here {
+        color: var(--bolder-text-colour);
+        text-decoration: underline;
+    }
+
+    li:has(+ .last-updated):after {
+        content: none;
+    }
+}
+.youtube-statistics-list {
+    color: var(--faded-text-colour);
+    font-size: 0.8em;
+    text-align: center;
 }
 
 

@@ -147,13 +147,20 @@ hr {
 }
 .is-subtitle {
     margin-top: 1.8em;
-    margin-bottom: 0.8em !important;
+    margin-bottom: 0.5em !important;
 }
 #title + .subtitle {
     margin-top: 1em;
 }
+.title:not(:has(+ hr)) {
+    margin-top: 1em;
+    margin-bottom: 1.5em !important;
+}
 .subtitle:has(+ .subtitle) {
     margin-bottom: 0;
+}
+.navigation-list {
+    margin-bottom: 1.5em;
 }
 .nested-list {
     margin-left: 1em;
@@ -168,38 +175,18 @@ hr {
         margin-top: 0 !important;
     }
 }
+.last-updated {
+    margin-bottom: 0.5em;
+}
 
 
 /*---------*/
 /* SUBPAGE */
 /*---------*/
 
-/* credit for subpage-list rules:
-https://stackoverflow.com/questions/15306108/how-to-style-a-horizontal-list-with-bullets-between-items-using-css/24706410#24706410 */
-#subpage-list, .inline-list {
+#subpage-list {
     text-align: center;
-
-    & li {
-        list-style: none;
-        display: inline !important;
-
-        &:after {
-            content: "\00A0\00A0\2022\00A0";
-        }
-        &:last-child:after {
-            content: none;
-        }
-    }
-
-    &.inline-list-left {
-        text-align: left !important;
-    }
-
     margin-bottom: 2em;
-
-    &.no-bottom-margin {
-        margin-bottom: 0;
-    }
 }
 #subpage-parent {
     margin-top: 1.8em;
