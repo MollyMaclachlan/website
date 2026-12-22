@@ -254,3 +254,15 @@ tr:has(+ tr th):not(:has(+ tr td)) {
         border-style: none !important;
     }
 }
+/* I had to override this here because CSS flat out ignored when I tried redefining the
+   the relevant Bulma variables. Once again, CSS is brilliant and I adore it. The
+   !important keywords are also necessary, because Bulma hates me and wants to take
+   priority over these rules for unknown reasons. */
+.table.is-hoverable tbody tr {
+    &:has(> td):hover {
+        background-color: var(--background-hover-colour) !important;
+    }
+    &:not(:has(> td)):hover {
+        background-color: var(--bulma-table-background-color) !important;
+    }
+}
