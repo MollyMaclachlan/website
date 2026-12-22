@@ -53,6 +53,16 @@ button.is-danger {
 }
 
 
+/**********/
+/* IMAGES */
+/**********/
+
+html[data-theme="dark"] img.invert-on-dark,
+html[data-theme="light"] img.invert-on-light {
+    filter: invert(100%);
+}
+
+
 /*--------*/
 /* NAVBAR */
 /*--------*/
@@ -99,16 +109,6 @@ button.is-danger {
 }
 
 
-/**********/
-/* IMAGES */
-/**********/
-
-html[data-theme="dark"] img.invert-on-dark,
-html[data-theme="light"] img.invert-on-light {
-    filter: invert(100%);
-}
-
-
 /*------*/
 /* TEXT */
 /*------*/
@@ -121,12 +121,16 @@ a {
     }
 }
 .external-link {
-    color: var(--bulma-body-color);
-
     &:not(:has(*)):after, & > :first-child:after {
         content: ' ↗';
         font-family: sans-serif;
         font-weight: normal;
+    }
+}
+.external-link, .uncoloured-link {
+    color: var(--bulma-body-color);
+    &:hover {
+        color: var(--bulma-body-color);
     }
 }
 .underline-link {
