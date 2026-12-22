@@ -103,7 +103,6 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
     box-shadow: none;
     border-radius: 12px;
     transition: 0.25s;
-    /*border: var(--border-thin);*/
     font-size: 0.9em;
 
     .hover-box-contents {
@@ -123,8 +122,41 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
     }
 
     &:hover {
-        .go-to-link {
+        .go-to-link, .underline-link {
             text-decoration: underline;
+        }
+    }
+}
+
+
+/**********/
+/* MODALS */
+/**********/
+
+.modal-close {
+    &::after, &::before {
+        transition: 0.125s;
+    }
+    &:hover {
+        &::after, &::before {
+            transition: 0.125s;
+            box-shadow: 0 0 6px var(--bulma-body-color);
+        }
+    }
+    &.is-adjacent {
+        position: relative;
+        top: 2rem;
+
+        /* I can't make these calculations the content of a variable because as soon as
+        I do that, apparently NOW the calc() result is empty. Probably something to do
+        with the Cascading part of CSS, though it seems to work for other people in other
+        circumstances. I don't get paid enough to give a shit. This is a personal project.
+        I don't get paid at all. I REALLY don't get paid enough to give a shit. */
+        &.is-right {
+            left: calc(var(--bulma-modal-content-width) / 1.85);
+        }
+        &.is-left {
+            right: calc(var(--bulma-modal-content-width) / 1.85);
         }
     }
 }
@@ -134,12 +166,6 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
 /* PLAYLIST */
 /************/
 
-.youtube-playlist {
-    width: 40%;
-    @media screen and (max-width: 768px) {
-        width: 100%;
-    }
-}
 .column.youtube-playlist {
     flex-grow: 0;
     flex-basis: 40%;
@@ -158,7 +184,6 @@ https://stackoverflow.com/questions/11672946/styling-an-image-title-attribute-us
 }
 .youtube-thumbnail {
     margin: 0.5em 0 0.5em 0;
-    /*border-radius: 5%;*/
     overflow: hidden;
 
     & img {

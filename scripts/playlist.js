@@ -85,7 +85,7 @@ function insert_video_data(structure, video_data) {
  * @param {*} data The XML feed for the playlist
  */
 function parse_video_data(data) {
-    let videoData = {};
+    let video_data = {};
     let nodes = data.getElementsByTagName("entry");
 
     for (let i = 0; i < nodes.length; i++) {
@@ -100,7 +100,7 @@ function parse_video_data(data) {
             
             // Use the existing length as the ID for new entries to mimic an ordered dictionary,
             // ensuring the order of the playlist can be preserved
-            videoData[i] = {
+            video_data[i] = {
                 "id": node.getElementsByTagName("yt:videoId")[0].innerHTML,
                 "title": node.getElementsByTagName("title")[0].innerHTML,
                 "link": node.getElementsByTagName("link")[0].getAttribute('href'),
@@ -114,7 +114,7 @@ function parse_video_data(data) {
         }
     }
 
-    return videoData;
+    return video_data;
 }
 
 /**
@@ -127,36 +127,36 @@ function parse_video_data(data) {
  * @param {*} playlist_name The name of the playlist container in the HTML document
  */
 function build_playlist(feed_url, playlist_name) {
-    let playlistElement = document.getElementsByName(playlist_name)[0];
+    let playlist_element = document.getElementsByName(playlist_name)[0];
     try {
         get_cors_resource(feed_url).then(async function(data) {
-            let xmlData = parser.parseFromString(data.body, 'application/xml');
-            if (xmlData.firstChild.tagName == "parsererror") {
-                playlistElement.getElementsByClassName("loading-playlist")[0].innerHTML = "Failed to load playlist.";
+            let xml_data = parser.parseFromString(data.body, 'application/xml');
+            if (xml_data.firstChild.tagName == "parsererror") {
+                playlist_element.getElementsByClassName("loading-playlist")[0].innerHTML = "Failed to load playlist.";
                 return;
             }
-            let videoData = parse_video_data(xmlData);
+            let video_data = parse_video_data(xml_data);
 
             // Even using await, inserting HTML elements one-by-one causes them to load in a random
             // order regardless of the order of the method calls.
             // 
             // Get around this and preserve playlist order by building all videos in the same string,
             // then convert them all to HTML and insert the entire playlist at once.
-            let playlistString = "";
-            for (let i = 0; i < Object.keys(videoData).length; i++) {
-                playlistString += await build_video(videoData[i]);
+            let playlist_string = "";
+            for (let i = 0; i < Object.keys(video_data).length; i++) {
+                playlist_string += await build_video(video_data[i]);
             }
 
-            playlistElement.insertAdjacentHTML(
+            playlist_element.insertAdjacentHTML(
                 "beforeend",
-                playlistString.replace(/^\s*\n/gm, "")
+                playlist_string.replace(/^\s*\n/gm, "")
             );
-            if (playlistElement.children.length > 0) {
-                playlistElement.getElementsByClassName("loading-playlist")[0].innerHTML = "Featured Videos";
+            if (playlist_element.children.length > 0) {
+                document.getElementById(playlist_name).children[0].innerHTML = "Featured Videos";
             }
         });
     } catch (error) {
-        playlistElement.getElementsByClassName("loading-playlist")[0].innerHTML = "Failed to load playlist.";
+        playlist_element.getElementsByClassName("loading-playlist")[0].innerHTML = "Failed to load playlist.";
     }
 }
 

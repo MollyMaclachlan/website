@@ -24,33 +24,88 @@
         <main id="main-content">
             <section id="body-container" class="section">
                 <h1 class="title text-centred">YouTube</h1>
-                <hr class="custom-centred low-width">
-                <section class="custom-centred kilo-width">
-                    <div class="columns">
-                        <div class="column youtube-playlist" name="featured-playlist">
-                            <h3 class="subtitle is-subtitle text-centred loading-playlist"">Loading playlist...</h3>
+                <hr class="custom-centred hr-width">
+                <div class="low-width custom-centred">
+                    <section id="overview" class="section">
+                        <h3 class="subtitle">I stream on YouTube.</h3>
+                        <div class="block">
+                            I upload various things to my channel, including highlight videos and <a href="music.html">music</a>, and anything else that pops into my head. Mostly, however, I use it for streaming video game playthroughs and uploading highlights videos.
                         </div>
-                        <div id="overview" class="column">
-                            <h2 class="subtitle is-subtitle" href="#overview" tabindex="0">Overview</h2>
-                            <div class="block">
-                                I have a YouTube channel. I use it for a variety of things, such as streaming, highlight videos, music, and really anything else that pops into my head. Its primary purpose, though, is for streaming video game playthroughs.
+                        <div class="block">
+                            See below for a list of my first playthroughs, my computer specifications, and a list of featured videos – that is, my best videos according to me, ordered with the most recent upload first. If you don't see this playlist, YouTube is being rude to my XML requests.
+                        </div>
+                        <div class="block">
+                            Before moving to YouTube, I streamed on Twitch for a couple of years. All my Twitch VODs are available on my <a href="https://www.youtube.com/@mmaclachlanarchive" target="_blank">archive channel</a> on YouTube.
+                        </div>
+                        <div class="fixed-grid has-2-cols">
+                            <div class="grid is-column-gap-2 is-row-gap-3">
+                                <div class="cell hover-box contents-centred">
+                                    <a>
+                                        <button class="js-modal-trigger" data-target="modal-playthroughs">
+                                            <div class="hover-box-contents text-centred">
+                                                <h3 class="subtitle underline-link">First playthroughs</h3>
+                                                <small>
+                                                    (completed and ongoing)
+                                                </small>
+                                            </div>
+                                        </button>
+                                    </a>
+                                </div>
+                                <div class="cell hover-box contents-centred">
+                                    <a>
+                                        <button class="js-modal-trigger" data-target="modal-specs">
+                                            <div class="hover-box-contents text-centred">
+                                                <h3 class="subtitle underline-link">Computer specs</h3>
+                                                <small>
+                                                    Last updated: 2026-12-22
+                                                </small>
+                                            </div>
+                                        </button>
+                                    </a>
+                                </div>
                             </div>
-                            <div class="block">
-                                In the past, I've streamed such games as <i><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKuB0iCfVna43_g7rXP3YEqO" target="_blank">Dark Souls III</a></i>, <i><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKuGnjdnwwX0opbPnfuB1jWo" target="_blank">Elden Ring</a></i>, <i><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKs9bPx_GRDkgCYR3AUArDF7" target="_blank">Sekiro: Shadows Die Twice</a></i> and <i><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKu_TN_d0cpZhgkujdPe3NL3" target="_blank">Subnautica</a></i>, and I'm currently streaming a blind playthrough of <i><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKuHwENrUpkRfbmK-MR9QpF0" target="_blank">Subnautica: Below Zero</a></i>, as well as a singleplayer <i><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKu1GqPNKYAuDFlrFBkoVkAx" target="_blank">Minecraft</a></i> world. It's good fun.
-                            </div>
-                            <div class="block">
-                                Before moving to YouTube, I used to stream on Twitch. The game I mostly streamed there was <i>Hollow Knight</i>, and those VODs are available on my <a href="https://www.youtube.com/@mmaclachlanarchive" target="_blank">archive channel</a> on YouTube.
-                            </div>
+                        </div>
+                    </section>
+                </div>
+                <hr class="custom-centred hr-width above-section below-section">
+                <section id="featured-playlist" class="section width-2 custom-centred">
+                    <h3 class="subtitle is-subtitle text-centred loading-playlist"">Loading playlist...</h3>
+                    <div class="fixed-grid has-2-cols"> 
+                        <div class="grid is-column-gap-2 is-row-gap-3 youtube-playlist" name="featured-playlist">
                         </div>
                     </div>
                 </section>
-                <hr class="custom-centred hr-width has-top-gap-3">
-                <section class="custom-centred kilo-width">
-                    <div id="specs">
-                        <h2 class="subtitle text-centred is-subtitle" href="#specs" tabindex="0">Specifications</h2>
-                        <div class="columns is-multiline">
-                            <div class="column">
-                                <table class="table is-hoverable">
+                <section id="modals">
+                    <!-- Modals go here for ease of HTML navigation. It's truly awful trying to scroll through them all to find the one thing I want. -->
+                    <div id="modal-playthroughs" class="modal">
+                        <div class="modal-background"></div>
+                        <button class="modal-close is-large is-adjacent is-right" aria-label="close"></button>
+                        <div class="modal-content">
+                            <div class="box">
+                                <div class="poem">
+                                    <h3 class="subtitle">First Playthroughs (alphabetical order)</h3>
+                                    <ul>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLI7ox9BjeqfE">Bloodborne</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKtT1YAlhoXdc0LuG2pycNlQ">Clair Obscur: Expedition 33</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKuB0iCfVna43_g7rXP3YEqO">Dark Souls 3</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLDeqGZqop7dU">Dishonored</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKuGnjdnwwX0opbPnfuB1jWo">Elden Ring</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKs5tSHJNKlWja0exCO59Mvd">Pharaoh: A New Era</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKs9bPx_GRDkgCYR3AUArDF7">Sekiro: Shadows Die Twice</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKu_TN_d0cpZhgkujdPe3NL3">Subnautica</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKuHwENrUpkRfbmK-MR9QpF0">Subnautica: Below Zero</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="modal-specs" class="modal">
+                        <div class="modal-background"></div>
+                        <button class="modal-close is-large is-adjacent is-right" aria-label="close"></button>
+                        <div class="modal-content">
+                            <div id="specs" class="box">
+                                <h3 class="subtitle text-centred">Specifications</h3>
+                                <table class="table fill-space is-hoverable">
                                     <tbody>
                                         <tr>
                                             <th colspan="2" style="text-align: center;">Hardware</th>
@@ -96,9 +151,7 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                            </div>
-                            <div class="column">
-                                <table class="table custom-centred is-hoverable">
+                                <table class="table fill-space is-hoverable">
                                     <tbody>
                                         <tr>
                                             <th colspan="2" style="text-align: center;">Software</th>
@@ -113,16 +166,20 @@
                                         </tr>
                                         <tr>
                                             <th>Graphics Driver</th>
-                                            <td>amdgpu (Mesa 26.3.1)</td>
+                                            <td>amdgpu (Mesa 26.3.3)</td>
                                         </tr>
                                         <tr>
                                             <th>Kernel</th>
-                                            <td>Linux 7.3.7</td>
+                                            <td>Linux 7.3.10</td>
                                         </tr>
                                         <tr>
                                             <th>Operating System</th>
                                             <td>Linux (Slackware Current)</td>
                                         </tr>
+                                    </tbody>
+                                </table>
+                                <table class="table fill-space is-hoverable">
+                                    <tbody>
                                         <tr>
                                             <th colspan="2" style="text-align: center;">Miscellaneous</th>
                                         </tr>
@@ -140,13 +197,13 @@
                                         </tr>
                                     </tbody>
                                 </table>
+                                <div class="block text-centred small-font">
+                                    Last updated: <strong>2026-12-22</strong>
+                                </div>
                             </div>
                         </div>
-                        <div class="block text-centred small-font">
-                            Table last updated: <strong>2026-12-05</strong>
-                        </div>
                     </div>
-                </section> 
+                </section>
             </section>
         </main>
         <section id="container-footer" class="outer-container">
@@ -156,6 +213,7 @@
             <!-- Scripts -->
             <script id="builder" src="../../scripts/page.js"></script>
             <script id="playlist-script" src="../../scripts/playlist.js"></script>
+            <script id="modal" src="../../scripts/modal.js"></script>
         </section>
     </body>
 </html>

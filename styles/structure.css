@@ -227,6 +227,9 @@ a:has(button .poem) {
         width: 100%;
     }
 }
+.fill-space {
+    width: 100%;
+}
 
 .width-1, .low-width {
     max-width: 615px; /*38.4375rem*/
