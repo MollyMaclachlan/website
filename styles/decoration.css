@@ -126,6 +126,12 @@ a {
         font-family: sans-serif;
         font-weight: normal;
     }
+    &.navbar-item:after {
+        position: absolute;
+        right: 0.75em;
+        bottom: 0.375em;
+        content: ' ↗';
+    }
 }
 .external-link, .uncoloured-link {
     color: var(--bulma-body-color);
