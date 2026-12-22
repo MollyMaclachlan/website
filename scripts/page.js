@@ -30,8 +30,9 @@ try {
 async function build_page() {
     insert_structure("header");
     insert_structure("footer");
-    insert_script(`${prefix}../scripts/events.js`, "events");
-    insert_script(`${prefix}../scripts/theme.js`, "theme");
+    insert_script(`${prefix}../scripts/events.js`, "events-script");
+    insert_script(`${prefix}../scripts/theme.js`, "theme-script");
+    insert_script(`${prefix}../scripts/navbar.js`, "navbar-script");
 }
 
 /**
@@ -56,8 +57,8 @@ function insert_structure(structure) {
     console.log(`${prefix}../scripts/structures/${structure}.html`);
     let parser = new DOMParser();
     fetch(`${prefix}../scripts/structures/${structure}.html`)
-    .then(response=> response.text())
-    .then(text=> document.getElementById(`container-${structure}`).insertAdjacentHTML(
+    .then(response => response.text())
+    .then(text => document.getElementById(`container-${structure}`).insertAdjacentHTML(
         "beforeend",
         modify_structure(parser.parseFromString(text, "text/html"), structure)
     ));
@@ -72,6 +73,8 @@ function insert_structure(structure) {
  * @return The modified structure
  */
 function modify_footer(structure) {
+    let logo = structure.getElementById("footer-logo");
+    logo.src = `${prefix}${logo.dataset["src"]}`;
     return modify_links(structure);
 }
 

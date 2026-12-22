@@ -1,23 +1,113 @@
 :root {
-    --border-basic: 1px solid lightgrey;
-    --border-dull: 1px solid grey;
-    --bulma-hr-background-color: lightgrey;
+    --border-basic: 2px solid var(--bulma-border);
+    --border-thin: 1px solid var(--bulma-border);
+    --border-dull: 1px solid var(--border-colour-dull);
+    --border-card: 2px solid var(--border-colour-dull);
+    --border-theme-button: 1px solid var(--border-theme-colour);
+
     --button-colour-danger: #ff2222;
     --button-colour-danger-hover: #ff4343;
     --description-background: transparent;
+
+    --hover-delta: 10%;
+
+    --bulma-body-font-size: 1.125em;
+    --bulma-small-font-size: 0.9em;
+    --bulma-pre-font-size: 0.9em;
+    --bulma-pre-code-font-size: 1.125em;
+
+    --bulma-size-normal: 1rem;
+
+    /* I didn't want to hardcode this, I wanted to base it on bulma's numbers, like so:
+          --card-edge-image-radius: calc(var(--bulma-card-radius) * 0.9);
+       For unknown reasons, this doesn't work. It SHOULD work. CSS.supports() SAYS it's fine.
+       And yet, the computed value comes up as empty. Could it be a units error? No idea. */
+    --card-edge-image-radius: 0.7rem 0.7rem 0 0;
+
+    --faded-text-colour: hsl(var(--bulma-text-h), var(--bulma-text-s), var(--faded-text-l));
+    --bolder-text-colour: hsl(var(--bulma-text-h), var(--bulma-text-s), var(--bolder-text-l));
+    --article-head-colour: hsl(var(--bulma-text-h), var(--bulma-text-s), var(--article-head-colour-l));
+    --youtube-video-shadow: 0 3px 10px var(--youtube-video-shadow-colour);
+
+    .navbar-dropdown {
+        font-size: 0.9em;
+    }
 }
 
 html[data-theme="dark"] {
+    --default-text-color: #eee;
     --description-colour: #fff;
-    --link-colour: #5c7aff;
-    --link-colour-hover: var(--bulma-info);
     --navbar-clickable-colour: #fff;
+    --bulma-hr-background-color: var(--border-colour-dull);
+
+    --bulma-scheme-h: 32deg;
+    --bulma-scheme-s: 24%;
+    --bulma-scheme-main-l: 10%;
+    --bulma-text-l: 90%;
+    --faded-text-l: 65%;
+    --bolder-text-l: 96%;
+    --article-head-colour-l: 80%;
+
+    --bulma-link-h: 17deg;
+    --bulma-link-s: 100%;
+    --bulma-link-on-scheme-l: 50%;
+    --link-hover-l: 65%;
+
+    --bulma-info-h: 17deg;
+    --bulma-info-s: 100%;
+    --bulma-info-l: 65%;
+
+    --bulma-shadow-l: 0%;
+
+    --link-colour: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--bulma-link-on-scheme-l));
+    --link-colour-hover: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--link-hover-l));
+
+    --bulma-border: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 35%);
+    --border-colour-dull: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 28%);
+    --border-theme-colour: var(--border-colour-dull);
+
+    --home-page-link-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 20%);
+
+    --youtube-video-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 11%);
+    --youtube-video-shadow-colour: black;
+
+    --background-hover-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), calc(var(--bulma-scheme-main-l) + var(--hover-delta)));
+
+    .navbar {
+        --bulma-navbar-dropdown-arrow: hsl(17, 100%, 60%) !important;
+    }
 }
 
 html[data-theme="light"] {
     --description-colour: #000;
-    --footer-colour: #fff;
-    --link-colour: #485fc7;
-    --link-colour-hover: #363636;
     --navbar-clickable-colour: #404654;
+    --bulma-hr-background-color: var(--bulma-border); /*var(--bulma-body-color);*/
+
+    --bulma-scheme-h: 42deg;
+    --bulma-scheme-s: 32%;
+    --bulma-scheme-main-l: 86%;
+
+    --bulma-link-h: 17deg;
+    --bulma-link-s: 100%;
+    --bulma-link-on-scheme-l: 50%;
+    --link-hover-l: 65%;
+    --faded-text-l: 45%;
+    --bolder-text-l: 20%;
+    --article-head-colour-l: 35%;
+
+    --link-colour: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--bulma-link-on-scheme-l));
+    --link-colour-hover: hsl(var(--bulma-link-h), var(--bulma-link-s), var(--link-hover-l));
+
+    --bulma-border: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 66%);
+    --border-colour-dull: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 72%);
+    --border-theme-colour: var(--bulma-border);
+
+    --youtube-video-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 87%);
+    --youtube-video-shadow-colour: #bbb;
+
+    --background-hover-colour: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), calc(var(--bulma-scheme-main-l) - var(--hover-delta)));
+
+    .navbar {
+        --bulma-navbar-dropdown-arrow: hsl(17, 100%, 40%) !important;
+    }
 }

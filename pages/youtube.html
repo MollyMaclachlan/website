@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <!-- Meta elements -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="author" content="Molly M.B. Maclachlan">
+        <meta
+          name="description"
+          content="The home page of Molly Maclachlan."
+        >
+        <title>YouTube | Molly Maclachlan</title>
+
+        <!-- Styling -->
+        <link rel="stylesheet" type="text/css" href="../styles/main.css">
+        <link id="favicon" rel="shortcut icon" type="image/webp" href="../media/img/favicons/default.webp">
+    </head>
+    <body>
+        <section id="container-header" class="outer-container">
+            <!-- Header will be inserted here -->
+        </section>
+        <main id="main-content">
+            <section id="body-container" class="section">
+                <h1 class="title text-centred">YouTube</h1>
+                <hr class="custom-centred hr-width">
+                <div class="low-width custom-centred">
+                    <section id="overview" class="section">
+                        <h3 class="subtitle">I stream on YouTube.</h3>
+                        <div class="block">
+                            I upload various things to my channel, including highlight videos and <a href="music.html">music</a>, and anything else that pops into my head. Mostly, however, I use it for streaming video game playthroughs and uploading highlights videos.
+                        </div>
+                        <div class="block">
+                            See below for a list of my first playthroughs, my computer specifications, and a list of featured videos – that is, my best videos according to me, ordered with the most recent upload first. If you don't see this playlist, YouTube is being rude to my XML requests.
+                        </div>
+                        <div class="block">
+                            Before moving to YouTube, I streamed on Twitch for a couple of years. All my Twitch VODs are available on my <a href="https://www.youtube.com/@mmaclachlanarchive" target="_blank">archive channel</a> on YouTube.
+                        </div>
+                        <div class="fixed-grid has-2-cols">
+                            <div class="grid is-column-gap-2 is-row-gap-3">
+                                <div class="cell hover-box contents-centred">
+                                    <a>
+                                        <button class="js-modal-trigger" data-target="modal-playthroughs">
+                                            <div class="hover-box-contents text-centred">
+                                                <h3 class="subtitle underline-link">First playthroughs</h3>
+                                                <small>
+                                                    (completed and ongoing)
+                                                </small>
+                                            </div>
+                                        </button>
+                                    </a>
+                                </div>
+                                <div class="cell hover-box contents-centred">
+                                    <a>
+                                        <button class="js-modal-trigger" data-target="modal-specs">
+                                            <div class="hover-box-contents text-centred">
+                                                <h3 class="subtitle underline-link">Computer specs</h3>
+                                                <small>
+                                                    Last updated: 2026-12-22
+                                                </small>
+                                            </div>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <hr class="custom-centred hr-width above-section below-section">
+                <section id="featured-playlist" class="section width-2 custom-centred">
+                    <h3 class="subtitle is-subtitle text-centred loading-playlist"">Loading playlist...</h3>
+                    <div class="fixed-grid has-2-cols"> 
+                        <div class="grid is-column-gap-2 is-row-gap-3 youtube-playlist" name="featured-playlist">
+                        </div>
+                    </div>
+                </section>
+                <section id="modals">
+                    <!-- Modals go here for ease of HTML navigation. It's truly awful trying to scroll through them all to find the one thing I want. -->
+                    <div id="modal-playthroughs" class="modal">
+                        <div class="modal-background"></div>
+                        <div class="modal-content">
+                            <div class="box">
+                                <div class="poem">
+                                    <h3 class="subtitle">First Playthroughs (alphabetical order)</h3>
+                                    <ul>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLI7ox9BjeqfE">Bloodborne</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKtT1YAlhoXdc0LuG2pycNlQ">Clair Obscur: Expedition 33</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKuB0iCfVna43_g7rXP3YEqO">Dark Souls 3</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLDeqGZqop7dU">Dishonored</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKuGnjdnwwX0opbPnfuB1jWo">Elden Ring</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKs5tSHJNKlWja0exCO59Mvd">Pharaoh: A New Era</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKs9bPx_GRDkgCYR3AUArDF7">Sekiro: Shadows Die Twice</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKu_TN_d0cpZhgkujdPe3NL3">Subnautica</a></li>
+                                        <li><a href="https://www.youtube.com/playlist?list=PLmRlC0hQVeKuHwENrUpkRfbmK-MR9QpF0">Subnautica: Below Zero</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="modal-close is-large is-adjacent is-right" aria-label="close"></button>
+                    </div>
+                    <div id="modal-specs" class="modal">
+                        <div class="modal-background"></div>
+                        <div class="modal-content">
+                            <div id="specs" class="box">
+                                <h3 class="subtitle text-centred">Specifications</h3>
+                                <table class="table fill-space is-hoverable">
+                                    <tbody>
+                                        <tr>
+                                            <th colspan="2" style="text-align: center;">Hardware</th>
+                                        </tr>
+                                        <tr>
+                                            <th>CPU</th>
+                                            <td>AMD Ryzen 7 3800X</td>
+                                        </tr>
+                                        <tr>
+                                            <th>GPU</th>
+                                            <td>AMD RX 6600</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Monitors</th>
+                                            <td>
+                                                KTC 2560x1440<br>
+                                                ASUS VA24DQ 1920x1080<br>
+                                                AOC 22B1H 1920x1080
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Motherboard</th>
+                                            <td>ASUS B550-F</td>
+                                        </tr>
+                                        <tr>
+                                            <th>RAM</th>
+                                            <td>32GB Crucial, 3200 MHz</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Storage</th>
+                                            <td>
+                                                1 x 500GB SSD<br>
+                                                1 x 1TB SSD<br>
+                                                1 x 2TB HDD (external)
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Consoles</th>
+                                            <td>
+                                                PlayStation 4<br>
+                                                Wii
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <table class="table fill-space is-hoverable">
+                                    <tbody>
+                                        <tr>
+                                            <th colspan="2" style="text-align: center;">Software</th>
+                                        </tr>
+                                        <tr>
+                                            <th>Broadcasting</th>
+                                            <td>OBS 33.0.3</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Desktop Environment</th>
+                                            <td>Xfce 4.20</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Graphics Driver</th>
+                                            <td>amdgpu (Mesa 26.3.3)</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Kernel</th>
+                                            <td>Linux 7.3.10</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Operating System</th>
+                                            <td>Linux (Slackware Current)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <table class="table fill-space is-hoverable">
+                                    <tbody>
+                                        <tr>
+                                            <th colspan="2" style="text-align: center;">Miscellaneous</th>
+                                        </tr>
+                                        <tr>
+                                            <th>Controller</th>
+                                            <td>PS4 Dualshock 4 (wired)</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Internet Speed</th>
+                                            <td>~80 Mbps download / upload</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Microphone</th>
+                                            <td>AT 2020 (USB)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <button class="modal-close is-large is-adjacent is-right" aria-label="close"></button>
+                    </div>
+                </section>
+            </section>
+        </main>
+        <section id="container-footer" class="outer-container">
+            <!-- Footer will be inserted here -->
+        </section>
+        <section id="scripts">
+            <!-- Scripts -->
+            <script id="builder" src="../scripts/page.js"></script>
+            <script id="playlist-script" src="../scripts/playlist.js"></script>
+            <script id="modal" src="../scripts/modal.js"></script>
+        </section>
+    </body>
+</html>

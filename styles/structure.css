@@ -3,8 +3,13 @@
     margin-top: 3.5em;
 }
 
-/* CENTRING
-(the default 'is-centered' offered by Bulma doesn't seem to work in all contexts)*/
+
+/*-----------*/
+/* ALIGNMENT */
+/*-----------*/
+
+/*(the default 'is-centered' offered by Bulma doesn't seem to work in all contexts)*/
+
 .contents-centred, .subpage-subtitle {
     display: flex;
     justify-content: center;
@@ -14,11 +19,22 @@
     margin-left: auto;
     margin-right: auto;
 }
+.vertically-centred {
+    margin-top: auto;
+    margin-bottom: auto;
+}
 .text-centred {
     text-align: center;
 }
+.right-aligned {
+    text-align: right;
+}
 
+
+/*---------------*/
 /* COOKIE BANNER */
+/*---------------*/
+
 #cookie-banner {
     max-width: 25em;
     width: 25em;
@@ -36,74 +52,141 @@
     }
 }
 
+
+/*--------*/
 /* FOOTER */
-.footer-left {
-    border-right: var(--border-basic);
-    text-align: right;
-}
-@media screen and (max-width: 768px) {
-    .footer-left, .footer-right {
-        text-align: center;
+/*--------*/
+
+#footer {
+    .content {
+        display: inline-flex;
+        width: 100%;
+
+        & #footer-copyright {
+            margin-left: 25%;
+            margin-right: 25%;
+        }
+        & .grid-container {
+            flex-grow: 1;
+            max-width: 30em;
+        }
+        & .cell:not(:first-child) {
+            max-width: 10em;
+        }
+        @media screen and (max-width: 768px) {
+            max-width: 10em;
+        }
     }
-    .footer-left {
-        border-right: none;
-        border-bottom: var(--border-basic);
-        max-width: 170px;
-        margin-left: auto;
-        margin-right: auto;
+    .column {
+        flex-basis: max-content;
+        margin-right: 2em;
+
+        h4 {
+            margin-top: 1em;
+        }
+    }
+    #footer-logo {
+        max-width: 4em;
+        margin-bottom: -0.5em;
+    }
+    h4 {
+        font-size: 1em;
+    }
+    li {
+        font-size: 0.825em;
     }
 }
 
+
+/*--------*/
 /* HEADER */
+/*--------*/
+
 #header {
     position: fixed;
     width: 100%;
+    z-index: 1000;
 }
 
-/* MISCELLANEOUS */
+
+/*--------*/
+/* IMAGES */
+/*--------*/
+
+.section-header.image-container {
+    margin: 1.25em;
+}
+.image-small {
+    max-height: 5em;
+}
+
+
+/*---------*/
+/* SPACING */
+/*---------*/
+
 .has-top-gap {
     margin-top: 1em;
 }
 .has-top-gap-large {
     margin-top: 2.5em;
 }
+.has-top-gap-3 {
+    margin-top: 3em;
+}
+hr {
+    &.above-section {
+        margin-bottom: -0.5em;
+    }
+    &.below-section {
+        margin-top: -1em;
+    }
+}
 .is-size-4 {
     margin-bottom: 0.3em !important;
 }
 .is-subtitle {
     margin-top: 1.8em;
-    margin-bottom: 0.8em !important;
+    margin-bottom: 0.5em !important;
+}
+#title + .subtitle {
+    margin-top: 1em;
+}
+.title:not(:has(+ hr)) {
+    margin-top: 1em;
+    margin-bottom: 1.5em !important;
+}
+.subtitle:has(+ .subtitle) {
+    margin-bottom: 0;
+}
+.navigation-list {
+    margin-bottom: 1.5em;
 }
 .nested-list {
     margin-left: 1em;
 }
 .poem {
-    &, & > p:not(:last-child) {
+    margin-bottom: 0;
+
+    & > p:not(:last-child) {
         margin-bottom: var(--bulma-block-spacing);
     }
     & > h1.subtitle {
         margin-top: 0 !important;
     }
 }
-/* credit for subpage-list rules: https://stackoverflow.com/questions/15306108/how-to-style-a-horizontal-list-with-bullets-between-items-using-css/24706410#24706410 */
-#subpage-list, .inline-list {
+.last-updated {
+    margin-bottom: 0.5em;
+}
+
+
+/*---------*/
+/* SUBPAGE */
+/*---------*/
+
+#subpage-list {
     text-align: center;
-
-    & li {
-        list-style: none;
-        display: inline !important;
-
-        &:after {
-            content: "\00A0\00A0\2022\00A0";
-        }
-        &:last-child:after {
-            content: none;
-        }
-    }
-
-    &.inline-list-left {
-        text-align: left !important;
-    }
+    margin-bottom: 2em;
 }
 #subpage-parent {
     margin-top: 1.8em;
@@ -113,16 +196,49 @@
     }
 }
 
+
+/*--------*/
 /* WIDTHS */
+/*--------*/
+
+a:has(button .poem) {
+    display: inline-block;
+    width: 100%;
+
+    & > button {
+        width: 100%;
+    }
+}
 .column-list-width {
-    max-width: 400px;
+    max-width: 400px; /*25em*/
 }
-.low-width {
-    max-width: 615px;
+.hr-width {
+    max-width: 16em;
 }
-.kilo-width {
-    max-width: 1000px;
+.home-page-link {
+    width: 50%;
 }
-.medium-width {
-    max-width: 1230px;
+@media screen and (max-width: 768px) {
+    .home-page-link {
+        width: 100%;
+    }
+}
+.fill-space {
+    width: 100%;
+}
+
+.width-1, .low-width {
+    max-width: 615px; /*38.4375rem*/
+}
+.width-2 {
+    max-width: 50em;
+}
+.width-3, .kilo-width {
+    max-width: 1000px; /*62.5rem*/
+}
+.width-4 {
+    max-width: 58em;
+}
+.width-5, .medium-width {
+    max-width: 1230px; /*76.875rem*/
 }

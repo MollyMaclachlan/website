@@ -1,12 +1,35 @@
 body, html {
     height: 100%;
+    font-family: 'Lucida Sans Unicode', 'Trebuchet MS', Tahoma, Calibri, sans-serif;
 }
 body {
     display: flex;
     flex-flow: column;
 }
 
+
+/*---------*/
+/* BORDERS */
+/*---------*/
+
+.home-page-link-container {
+    border-bottom: var(--border-basic);
+    border-top: var(--border-basic);
+    border-radius: 3em;
+
+    &:first-child {
+        border-top: none;
+    }
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+
+/*---------*/
 /* BUTTONS */
+/*---------*/
+
 button.is-danger {
     background-color: var(--button-colour-danger) !important;
 
@@ -14,28 +37,62 @@ button.is-danger {
         background-color: var(--button-colour-danger-hover) !important;
     }
 }
+.home-page-link {
+    border-radius: var(--bulma-control-radius);
+}
 
+
+/*---------------*/
 /* COOKIE BANNER */
+/*---------------*/
+
 #cookie-banner {
     background-color: var(--bulma-scheme-main);
     border: var(--border-dull);
     border-radius: 5px;
 }
 
-/* NAVIGATION BAR */
+
+/**********/
+/* IMAGES */
+/**********/
+
+html[data-theme="dark"] img.invert-on-dark,
+html[data-theme="light"] img.invert-on-light {
+    filter: invert(100%);
+}
+
+
+/*--------*/
+/* NAVBAR */
+/*--------*/
+
 #logo-container, #website-title {
     pointer-events: none;
 }
-#home-button, .navbar-dropdown-link {
+#home-button, .navbar-dropdown-link, .home-page-link {
     border: none;
     color: var(--navbar-clickable-colour);
 
     &:focus {
         box-shadow: 0 0 0 2px var(--link-colour) !important;
     }
+
+    &:hover {
+        color: var(--navbar-clickable-colour);
+    }
 }
 .navbar-brand a {
     cursor: default !important;
+}
+.navbar-divider {
+    background-color: var(--bulma-hr-background-color);
+
+    /* These are exactly the same as the default bulma values. BUT WAIT! If I don't reset them here,
+       then one of the dividers will randomly be twice the thickness of the other!
+       YEEEEAAAAHHHHHHH CSS */
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
 }
 #skip-link {
     background-color: var(--bulma-scheme-main);
@@ -44,9 +101,18 @@ button.is-danger {
 #theme-button {
     font-size: 20px;
     padding: 4px 14px 4px 14px;
+    border: var(--border-theme-button);
+}
+.navbar-button {
+    border-radius: var(--bulma-control-radius);
+    font-size: var(--bulma-control-size);
 }
 
+
+/*------*/
 /* TEXT */
+/*------*/
+
 a {
     color: var(--link-colour);
 
@@ -54,20 +120,113 @@ a {
         color: var(--link-colour-hover);
     }
 }
-.poem > p::first-line {
-    font-variant: small-caps;
+.external-link {
+    &:not(:has(*)):after, & > :first-child:after {
+        content: ' ↗';
+        font-family: sans-serif;
+        font-weight: normal;
+    }
+    &.navbar-item:after {
+        position: absolute;
+        right: 0.75em;
+        bottom: 0.375em;
+        content: ' ↗';
+    }
 }
-.references {
-    font-size: 80%;
+.external-link, .uncoloured-link {
+    color: var(--bulma-body-color);
+    &:hover {
+        color: var(--bulma-body-color);
+    }
+}
+.underline-link {
+    &:hover, &:focus {
+        text-decoration: underline;
+    }
 }
 
+.is-monospace {
+    font-family: monospace;
+}
+
+.last-updated {
+    color: var(--article-head-colour);
+    font-size: 0.875em;
+}
+.poem {
+    text-align: left;
+
+    & > p::first-line {
+        font-variant: small-caps;
+    }
+}
+
+#pronouns {
+    font-size: 1em;
+}
+#title {
+    font-family: Tahoma, Verdana, 'Lucida Sans Unicode', 'Trebuchet MS', sans-serif
+}
+#title, :not(#content-head) > .subtitle {
+    font-weight: bold;
+}
+
+
+/*-------*/
 /* LISTS */
+/*-------*/
+
 #account-list li {
     margin-left: 1em;
     list-style-type: disc;
 }
+.footer ul {
+    list-style: none;
+    margin-left: 0;
+    color: var(--faded-text-colour);
+}
+/* credit for inline-list rules:
+https://stackoverflow.com/questions/15306108/how-to-style-a-horizontal-list-with-bullets-between-items-using-css/24706410#24706410 */
+.inline-list {
+    & li {
+        list-style: none;
+        display: inline !important;
 
+        &:after {
+            content: "\00A0\00A0\2022\00A0";
+        }
+        &:last-child:after {
+            content: none;
+        }
+    }
+}
+.navigation-list {
+    font-size: 0.875em;
+
+    a {
+        color: var(--article-head-colour);
+    }
+
+    a:hover, a:focus, .we-are-here {
+        color: var(--bolder-text-colour);
+        text-decoration: underline;
+    }
+
+    li:has(+ .last-updated):after {
+        content: none;
+    }
+}
+.youtube-statistics-list {
+    color: var(--faded-text-colour);
+    font-size: 0.8em;
+    text-align: center;
+}
+
+
+/*-----------------*/
 /* PAGE BOUNDARIES */
+/*-----------------*/
+
 #footer {
     background-color: var(--footer-colour);
     border-top: var(--border-basic);
@@ -85,7 +244,11 @@ a {
     }
 }
 
+
+/*--------*/
 /* TABLES */
+/*--------*/
+
 tr:has(+ tr th):not(:has(+ tr td)) {
     & > th, & > td {
         border-style: none !important;
