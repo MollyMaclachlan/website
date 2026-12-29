@@ -28,6 +28,7 @@ try {
  * Inserts the universal elements of the website into the page.
  */
 async function build_page() {
+    document.getElementById("main-content").tabIndex = -1;
     insert_structure("header");
     insert_structure("footer");
     insert_script(`${prefix}../scripts/events.js`, "events-script");

@@ -98,6 +98,10 @@ html[data-theme="light"] img.invert-on-light {
     background-color: var(--bulma-scheme-main);
     color: var(--bulma-text);
 }
+#main-content:focus-visible {
+    outline: 3px solid var(--link-colour);
+    outline-offset: -3px;
+}
 #theme-button {
     font-size: 20px;
     padding: 4px 14px 4px 14px;
